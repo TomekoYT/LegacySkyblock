@@ -1,19 +1,17 @@
-val mod_name = property("mod_name")
-val mod_id = property("mod_id")
-val mod_version = property("mod_version")
-val mod_description = property("mod_description")
-val mod_archives_name = property("mod_archives_name")
+val mod_name: String by project
+val mod_id: String by project
+val mod_version: String by project
+val mod_description: String by project
+val mod_archives_name: String by project
 
-val minecraft_version = property("minecraft_version")
-val yarn_mappings_version = property("yarn_mappings_version")
-val fabric_loader_version = property("fabric_loader_version")
-val fabric_api_version = property("fabric_api_version")
+val java_version: String by project
+val minecraft_version: String by project
+val fabric_loader_version: String by project
+val fabric_api_version: String by project
 
-val hypixel_mod_api_version = property("hypixel_mod_api_version")
-val yacl_version = property("yacl_version")
-val mod_menu_version = property("mod_menu_version")
-
-val java_objective_c_bridge_version = property("java_objective_c_bridge_version")
+val hypixel_mod_api_version: String by project
+val yacl_version: String by project
+val mod_menu_version: String by project
 
 plugins {
     id("net.fabricmc.fabric-loom-remap") version "1.15-SNAPSHOT"
@@ -39,15 +37,13 @@ loom {
 
 dependencies {
     minecraft("com.mojang:minecraft:$minecraft_version")
-    mappings("net.fabricmc:yarn:$yarn_mappings_version:v2")
+    mappings(loom.officialMojangMappings())
     modImplementation("net.fabricmc:fabric-loader:$fabric_loader_version")
     modImplementation("net.fabricmc.fabric-api:fabric-api:$fabric_api_version")
 
     modImplementation("net.hypixel:mod-api:$hypixel_mod_api_version")
     modImplementation("dev.isxander:yet-another-config-lib:$yacl_version")
     modImplementation("com.terraformersmc:modmenu:$mod_menu_version")
-
-    implementation("ca.weblite:java-objc-bridge:$java_objective_c_bridge_version")
 }
 
 tasks.processResources {
@@ -57,8 +53,8 @@ tasks.processResources {
         "mod_version" to mod_version,
         "mod_description" to mod_description,
 
+        "java_version" to java_version,
         "minecraft_version" to minecraft_version,
-        "yarn_mappings_version" to yarn_mappings_version,
         "fabric_loader_version" to fabric_loader_version,
         "fabric_api_version" to fabric_api_version,
 
@@ -72,22 +68,33 @@ tasks.processResources {
     filesMatching("fabric.mod.json") {
         expand(props)
     }
+
+
+    val mixinProps = mapOf(
+        "java_version" to java_version
+    )
+
+    inputs.properties(mixinProps)
+
+    filesMatching("$mod_id.mixins.json") {
+        expand(mixinProps)
+    }
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    options.release.set(21)
+    options.release = java_version.toInt()
 }
 
 java {
     withSourcesJar()
-    sourceCompatibility = JavaVersion.toVersion(21)
-    targetCompatibility = JavaVersion.toVersion(21)
+    sourceCompatibility = JavaVersion.toVersion(java_version)
+    targetCompatibility = JavaVersion.toVersion(java_version)
 }
 
 tasks.jar {
     inputs.property("archivesName", base.archivesName)
 
     from("LICENSE") {
-        rename { "${it}_${inputs.properties["archivesName"]}" }
+        rename { "${it}_${base.archivesName.get()}" }
     }
 }
