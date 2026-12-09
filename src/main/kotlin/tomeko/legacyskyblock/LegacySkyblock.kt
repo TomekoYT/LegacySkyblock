@@ -20,7 +20,6 @@ class LegacySkyblock : ClientModInitializer {
         AutoRefill.register()
 
         ActionBar.register()
-        PetDisplay.register()
 
         HypixelPackets.register()
 

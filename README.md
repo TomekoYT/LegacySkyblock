@@ -16,20 +16,12 @@ Modern Hypixel Skyblock mod aimed to port features from 1.8.9 mods
 
 ## Features
 
-### HUD
-
-#### Pet Display
-
-- Show your active pet on screen
-- Show pet item, xp, icon
-- Works with Hypixel pet widget, fallbacks to pets menu, autopet rules and new loadouts system
+### HUD & GUI
 
 #### Action Bar
 
 - Hide Defense
 - Hide True Defense
-
-### GUI
 
 #### Middle Click GUI Items
 

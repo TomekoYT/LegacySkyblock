@@ -85,30 +85,14 @@ object LegacySkyblockConfig : Config(
     @Include
     var configVersion = CONFIG_VERSION
 
-    private const val CATEGORY_HUD: String = "HUD"
-    private const val SUBCATEGORY_PET_DISPLAY: String = "Pet Display"
-
-    @Info(
-        title = "Pet Display can be edited by clicking Edit HUD in top left corner",
-        category = CATEGORY_HUD,
-        subcategory = SUBCATEGORY_PET_DISPLAY
-    )
-    var petDisplayEditInfo: Nothing? = null
-
-    @Info(
-        title = "Works best with pet widget enabled in /widgets",
-        category = CATEGORY_HUD,
-        subcategory = SUBCATEGORY_PET_DISPLAY
-    )
-    var petDisplayWidgetInfo: Nothing? = null
-
+    private const val CATEGORY_GUI_HUD = "HUD & GUI"
 
     private const val SUBCATEGORY_ACTION_BAR: String = "Action Bar"
 
     @Switch(
         title = "Hide Defense",
         description = "Hide defense from action bar while in Skyblock",
-        category = CATEGORY_HUD,
+        category = CATEGORY_GUI_HUD,
         subcategory = SUBCATEGORY_ACTION_BAR
     )
     var actionBarHideDefense = false
@@ -116,19 +100,17 @@ object LegacySkyblockConfig : Config(
     @Switch(
         title = "Hide True Defense",
         description = "Hide true defense from action bar while in Skyblock",
-        category = CATEGORY_HUD,
+        category = CATEGORY_GUI_HUD,
         subcategory = SUBCATEGORY_ACTION_BAR
     )
     var actionBarHideTrueDefense = false
 
-
-    private const val CATEGORY_GUI: String = "GUI"
     private const val SUBCATEGORY_MIDDLE_CLICK_GUI_ITEMS: String = "Middle Click GUI Items"
 
     @Switch(
         title = "Middle Click GUI Items",
         description = "Replace left click with middle click in GUIs while in Skyblock",
-        category = CATEGORY_GUI,
+        category = CATEGORY_GUI_HUD,
         subcategory = SUBCATEGORY_MIDDLE_CLICK_GUI_ITEMS
     )
     var middleClickGUIItemsEnabled: Boolean = true
