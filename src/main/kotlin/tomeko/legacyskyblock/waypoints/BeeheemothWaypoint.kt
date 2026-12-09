@@ -14,6 +14,9 @@ object BeeheemothWaypoint {
 
     fun register() {
         ClientTickEvents.END_CLIENT_TICK.register(::render)
+        //? if >= 26.4
+        //LevelRenderEvents.COLLECT_SUBMITS.register { context ->
+        //? else
         LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register { context ->
             WaypointRenderer.renderWaypoint(
                 waypoint,

@@ -3,14 +3,13 @@ package tomeko.legacyskyblock.waypoints
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.math.Axis
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext
+//? if >= 26.4
+//import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext
+//? else
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext as LevelSubmitContext
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
-//? if >= 26.2 {
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector
-//?} else {
-//import net.minecraft.client.renderer.MultiBufferSource
-//?}
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
@@ -44,16 +43,12 @@ object WaypointRenderer {
 
     fun renderWaypoint(
         waypoint: Waypoint?,
-        context: LevelRenderContext
+        context: LevelSubmitContext
     ) {
         if (waypoint == null || Minecraft.getInstance().player == null || Minecraft.getInstance().level == null) return
 
         val camera =
-        //? if >= 26.2 {
-        Minecraft.getInstance().gameRenderer.mainCamera()
-            //?} else {
-            //Minecraft.getInstance().gameRenderer.mainCamera
-        //?}
+            Minecraft.getInstance().gameRenderer.mainCamera()
 
         val viewerX = camera.position().x
         val viewerY = camera.position().y
@@ -65,11 +60,7 @@ object WaypointRenderer {
 
         drawBox(
             context.poseStack(),
-            //? if >= 26.2 {
             context.submitNodeCollector().order(1),
-            //?} else {
-            //context.bufferSource(),
-            //?}
             renderX, renderY, renderZ,
             waypoint.boxColor.red / 255f,
             waypoint.boxColor.green / 255f,
@@ -79,11 +70,7 @@ object WaypointRenderer {
 
         renderBeaconBeam(
             context.poseStack(),
-            //? if >= 26.2 {
             context.submitNodeCollector().order(1),
-            //?} else {
-            //context.bufferSource(),
-            //?}
             renderX, renderY + 1, renderZ,
             waypoint.beamColor.red / 255f,
             waypoint.beamColor.green / 255f,
@@ -93,11 +80,7 @@ object WaypointRenderer {
 
         renderWaypointText(
             context.poseStack(),
-            //? if >= 26.2 {
             context.submitNodeCollector().order(2),
-            //?} else {
-            //context.bufferSource(),
-            //?}
             waypoint.text, waypoint.owner, waypoint.pos,
             waypoint.renderText, waypoint.renderOwner, waypoint.renderDistance,
             waypoint.textColor.argb, waypoint.ownerColor.argb, waypoint.distanceTextColor.argb,
@@ -107,67 +90,48 @@ object WaypointRenderer {
 
     private fun drawBox(
         matrices: PoseStack,
-        //? if >= 26.2 {
         collector: OrderedSubmitNodeCollector,
-        //?} else {
-        //consumers: MultiBufferSource,
-        //?}
         x: Double, y: Double, z: Double,
         r: Float, g: Float, b: Float, a: Float
     ) {
         matrices.pushPose()
         matrices.translate(x, y, z)
 
-        //? if >= 26.2 {
         collector.submitCustomGeometry(matrices, RenderTypes.debugFilledBox()) { pose, buffer ->
-            //?} else {
-        /*val buffer = consumers.getBuffer(RenderTypes.debugFilledBox())
-        val pose = matrices.last().pose()
-        *///?}
 
-        addDoubleSidedQuad(
-            buffer, pose, 0f, 0f, 0f, 1f, 0f, 0f, 1f, 0f, 1f, 0f, 0f, 1f, r, g, b, a
-        )
-        addDoubleSidedQuad(
-            buffer, pose, 0f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 0f, 0f, 1f, 0f, r, g, b, a
-        )
-        addDoubleSidedQuad(
-            buffer, pose, 0f, 0f, 0f, 1f, 0f, 0f, 1f, 1f, 0f, 0f, 1f, 0f, r, g, b, a
-        )
-        addDoubleSidedQuad(
-            buffer, pose, 0f, 0f, 1f, 1f, 0f, 1f, 1f, 1f, 1f, 0f, 1f, 1f, r, g, b, a
-        )
-        addDoubleSidedQuad(
-            buffer, pose, 0f, 0f, 0f, 0f, 0f, 1f, 0f, 1f, 1f, 0f, 1f, 0f, r, g, b, a
-        )
-        addDoubleSidedQuad(
-            buffer, pose, 1f, 0f, 0f, 1f, 0f, 1f, 1f, 1f, 1f, 1f, 1f, 0f, r, g, b, a
-        )
+            addDoubleSidedQuad(
+                buffer, pose, 0f, 0f, 0f, 1f, 0f, 0f, 1f, 0f, 1f, 0f, 0f, 1f, r, g, b, a
+            )
+            addDoubleSidedQuad(
+                buffer, pose, 0f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 0f, 0f, 1f, 0f, r, g, b, a
+            )
+            addDoubleSidedQuad(
+                buffer, pose, 0f, 0f, 0f, 1f, 0f, 0f, 1f, 1f, 0f, 0f, 1f, 0f, r, g, b, a
+            )
+            addDoubleSidedQuad(
+                buffer, pose, 0f, 0f, 1f, 1f, 0f, 1f, 1f, 1f, 1f, 0f, 1f, 1f, r, g, b, a
+            )
+            addDoubleSidedQuad(
+                buffer, pose, 0f, 0f, 0f, 0f, 0f, 1f, 0f, 1f, 1f, 0f, 1f, 0f, r, g, b, a
+            )
+            addDoubleSidedQuad(
+                buffer, pose, 1f, 0f, 0f, 1f, 0f, 1f, 1f, 1f, 1f, 1f, 1f, 0f, r, g, b, a
+            )
 
-        //? if >= 26.2 {
         }
-        //?}
         matrices.popPose()
     }
 
     private fun addDoubleSidedQuad(
         buffer: VertexConsumer,
-        //? if >= 26.2 {
         pose: PoseStack.Pose,
-        //?} else {
-        //pose: Matrix4f,
-        //?}
         x1: Float, y1: Float, z1: Float,
         x2: Float, y2: Float, z2: Float,
         x3: Float, y3: Float, z3: Float,
         x4: Float, y4: Float, z4: Float,
         r: Float, g: Float, b: Float, a: Float
     ) {
-        //? if >= 26.2 {
         val p = pose.pose()
-        //?} else {
-        //val p = pose
-        //?}
 
         buffer.addVertex(p, x1, y1, z1).setColor(r, g, b, a)
         buffer.addVertex(p, x2, y2, z2).setColor(r, g, b, a)
@@ -182,11 +146,7 @@ object WaypointRenderer {
 
     private fun renderBeaconBeam(
         matrices: PoseStack,
-        //? if >= 26.2 {
         collector: OrderedSubmitNodeCollector,
-        //?} else {
-        //consumers: MultiBufferSource,
-        //?}
         x: Double, y: Double, z: Double,
         r: Float, g: Float, b: Float, a: Float
     ) {
@@ -212,48 +172,41 @@ object WaypointRenderer {
 
         matrices.pushPose()
         matrices.translate(x, y, z)
-        //? if >= 26.2 {
         collector.submitCustomGeometry(matrices, RenderTypes.beaconBeam(BEAM_TEXTURE, true)) { pose, buffer ->
-            //?} else {
-        /*val pose = matrices.last()
-        val buffer = consumers.getBuffer(RenderTypes.beaconBeam(BEAM_TEXTURE, true))
-        *///?}
 
-        val yMin = 0.0f
-        val yMax = 300.0f
+            val yMin = 0.0f
+            val yMax = 300.0f
 
-        renderBeamSide(
-            pose, buffer, r, g, b, a, 1.0f, yMin, yMax, d4, d5, d6, d7, 1.0f, 0.0f, d14, d15
-        )
-        renderBeamSide(
-            pose, buffer, r, g, b, a, 1.0f, yMin, yMax, d10, d11, d8, d9, 1.0f, 0.0f, d14, d15
-        )
-        renderBeamSide(
-            pose, buffer, r, g, b, a, 1.0f, yMin, yMax, d6, d7, d10, d11, 1.0f, 0.0f, d14, d15
-        )
-        renderBeamSide(
-            pose, buffer, r, g, b, a, 1.0f, yMin, yMax, d8, d9, d4, d5, 1.0f, 0.0f, d14, d15
-        )
+            renderBeamSide(
+                pose, buffer, r, g, b, a, 1.0f, yMin, yMax, d4, d5, d6, d7, 1.0f, 0.0f, d14, d15
+            )
+            renderBeamSide(
+                pose, buffer, r, g, b, a, 1.0f, yMin, yMax, d10, d11, d8, d9, 1.0f, 0.0f, d14, d15
+            )
+            renderBeamSide(
+                pose, buffer, r, g, b, a, 1.0f, yMin, yMax, d6, d7, d10, d11, 1.0f, 0.0f, d14, d15
+            )
+            renderBeamSide(
+                pose, buffer, r, g, b, a, 1.0f, yMin, yMax, d8, d9, d4, d5, 1.0f, 0.0f, d14, d15
+            )
 
-        val innerTopA = 0.25f * a
-        val innerBotA = 0.25f
+            val innerTopA = 0.25f * a
+            val innerBotA = 0.25f
 
-        renderBeamSide(
-            pose, buffer, r, g, b, innerTopA, innerBotA, yMin, yMax, 0.2f, 0.2f, 0.8f, 0.2f, 1.0f, 0.0f, d12, d13
-        )
-        renderBeamSide(
-            pose, buffer, r, g, b, innerTopA, innerBotA, yMin, yMax, 0.8f, 0.8f, 0.2f, 0.8f, 1.0f, 0.0f, d12, d13
-        )
-        renderBeamSide(
-            pose, buffer, r, g, b, innerTopA, innerBotA, yMin, yMax, 0.8f, 0.2f, 0.8f, 0.8f, 1.0f, 0.0f, d12, d13
-        )
-        renderBeamSide(
-            pose, buffer, r, g, b, innerTopA, innerBotA, yMin, yMax, 0.2f, 0.8f, 0.2f, 0.2f, 1.0f, 0.0f, d12, d13
-        )
+            renderBeamSide(
+                pose, buffer, r, g, b, innerTopA, innerBotA, yMin, yMax, 0.2f, 0.2f, 0.8f, 0.2f, 1.0f, 0.0f, d12, d13
+            )
+            renderBeamSide(
+                pose, buffer, r, g, b, innerTopA, innerBotA, yMin, yMax, 0.8f, 0.8f, 0.2f, 0.8f, 1.0f, 0.0f, d12, d13
+            )
+            renderBeamSide(
+                pose, buffer, r, g, b, innerTopA, innerBotA, yMin, yMax, 0.8f, 0.2f, 0.8f, 0.8f, 1.0f, 0.0f, d12, d13
+            )
+            renderBeamSide(
+                pose, buffer, r, g, b, innerTopA, innerBotA, yMin, yMax, 0.2f, 0.8f, 0.2f, 0.2f, 1.0f, 0.0f, d12, d13
+            )
 
-        //? if >= 26.2 {
         }
-        //?}
         matrices.popPose()
     }
 
@@ -267,36 +220,20 @@ object WaypointRenderer {
         u1: Float, u2: Float,
         v1: Float, v2: Float
     ) {
-        //? if >= 26.2 {
         val p = pose.pose()
-        //?} else {
-        //val p = pose
-        //?}
         buffer.addVertex(p, x1, yMax, z1).setColor(r, g, b, topA).setUv(u1, v2).setUv2(15, 15)
-            //? if >= 26.2 {
-            .setNormal(pose, 0.0f, 1.0f, 0.0f)//?} else {
-            /*.setNormal(0.0f, 1.0f, 0.0f)*///?}
+            .setNormal(pose, 0.0f, 1.0f, 0.0f)
         buffer.addVertex(p, x1, yMin, z1).setColor(r, g, b, botA).setUv(u1, v1).setUv2(15, 15)
-            //? if >= 26.2 {
-            .setNormal(pose, 0.0f, 1.0f, 0.0f)//?} else {
-            /*.setNormal(0.0f, 1.0f, 0.0f)*///?}
+            .setNormal(pose, 0.0f, 1.0f, 0.0f)
         buffer.addVertex(p, x2, yMin, z2).setColor(r, g, b, botA).setUv(u2, v1).setUv2(15, 15)
-            //? if >= 26.2 {
-            .setNormal(pose, 0.0f, 1.0f, 0.0f)//?} else {
-            /*.setNormal(0.0f, 1.0f, 0.0f)*///?}
+            .setNormal(pose, 0.0f, 1.0f, 0.0f)
         buffer.addVertex(p, x2, yMax, z2).setColor(r, g, b, topA).setUv(u2, v2).setUv2(15, 15)
-            //? if >= 26.2 {
-            .setNormal(pose, 0.0f, 1.0f, 0.0f)//?} else {
-            /*.setNormal(0.0f, 1.0f, 0.0f)*///?}
+            .setNormal(pose, 0.0f, 1.0f, 0.0f)
     }
 
     private fun renderWaypointText(
         matrices: PoseStack,
-        //? if >= 26.2 {
         collector: OrderedSubmitNodeCollector,
-        //?} else {
-        //consumers: MultiBufferSource,
-        //?}
         str: String, owner: String, loc: BlockPos,
         renderText: Boolean, renderOwner: Boolean, renderDistance: Boolean,
         textArgb: Int, ownerArgb: Int, distArgb: Int,
@@ -319,11 +256,7 @@ object WaypointRenderer {
                 1f
 
         val camera =
-        //? if >= 26.2 {
-                Minecraft.getInstance().gameRenderer.mainCamera()
-            //?} else {
-            //Minecraft.getInstance().gameRenderer.mainCamera
-        //?}
+            Minecraft.getInstance().gameRenderer.mainCamera()
 
         matrices.pushPose()
         matrices.translate(dx, dy, dz)
@@ -336,43 +269,17 @@ object WaypointRenderer {
         var lineOffset = 0
 
         if (renderOwner && owner.isNotEmpty()) {
-            drawNametag(
-                owner, ownerArgb, lineOffset, scaleMultiplier,
-                matrices,
-                //? if >= 26.2 {
-                collector
-                //?} else {
-                //consumers
-                //?}
-            )
-
+            drawNametag(owner, ownerArgb, lineOffset, matrices, collector)
             lineOffset += 10
         }
 
         if (renderText && str.isNotEmpty()) {
-            drawNametag(
-                str, textArgb, lineOffset, scaleMultiplier,
-                matrices,
-                //? if >= 26.2 {
-                collector
-                //?} else {
-                //consumers
-                //?}
-            )
-
+            drawNametag(str, textArgb, lineOffset, matrices, collector)
             lineOffset += 10
         }
 
         if (renderDistance) {
-            drawNametag(
-                distText, distArgb, lineOffset, scaleMultiplier,
-                matrices,
-                //? if >= 26.2 {
-                collector
-                //?} else {
-                //consumers
-                //?}
-            )
+            drawNametag(distText, distArgb, lineOffset, matrices, collector)
         }
 
         matrices.popPose()
@@ -382,18 +289,12 @@ object WaypointRenderer {
         text: String,
         colorArgb: Int,
         line: Int,
-        scaleMultiplier: Float,
         matrices: PoseStack,
-        //? if >= 26.2 {
         collector: OrderedSubmitNodeCollector
-        //?} else {
-        //consumers: MultiBufferSource
-        //?}
     ) {
         val width = -Minecraft.getInstance().font.width(text) / 2f
         val background = (Minecraft.getInstance().options.textBackgroundOpacity().get() * 255.0).toInt() shl 24
 
-        //? if >= 26.2 {
         collector.submitText(
             matrices,
             width,
@@ -406,19 +307,5 @@ object WaypointRenderer {
             background,
             0
         )
-        //?} else {
-        /*Minecraft.getInstance().font.drawInBatch(
-            Component.literal(text),
-            width,
-            line.toFloat(),
-            colorArgb,
-            true,
-            matrices.last().pose(),
-            consumers,
-            Font.DisplayMode.SEE_THROUGH,
-            background,
-            15728880
-        )
-        *///?}
     }
 }

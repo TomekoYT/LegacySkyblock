@@ -16,11 +16,11 @@ import net.minecraft.network.chat.Style
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
-import org.polyfrost.compose.composables.PolyBox
-import org.polyfrost.compose.composables.PolyColumn
-import org.polyfrost.compose.composables.PolyMcText
-import org.polyfrost.compose.composables.PolyModifier
-import org.polyfrost.compose.composables.PolyRow
+import org.polyfrost.compose.composables.NodeBox
+import org.polyfrost.compose.composables.NodeColumn
+import org.polyfrost.compose.composables.NodeMcText
+import org.polyfrost.compose.composables.NodeModifier
+import org.polyfrost.compose.composables.NodeRow
 import org.polyfrost.compose.composables.absoluteAt
 import org.polyfrost.compose.composables.padding
 import org.polyfrost.compose.composables.size
@@ -119,7 +119,7 @@ class PetDisplay : Hud("${Constants.MOD_ID}_pet_display.json", "Pet Display", Ca
 
             val sortedPlayers = connection.listedOnlinePlayers.sortedWith(
                 compareBy<PlayerInfo> { it.team?.name ?: "" }
-                    .thenBy { it.profile.name ?: "" }
+                    .thenBy { it.profile.name }
             )
 
             var foundHeader = false
@@ -260,11 +260,7 @@ class PetDisplay : Hud("${Constants.MOD_ID}_pet_display.json", "Pet Display", Ca
             if (!HypixelPackets.inSkyblock) return
 
             val screen =
-                //? if >= 26.2 {
                 mc.gui.screen()
-            //?} else {
-            //mc.screen
-            //?}
             if (screen !is ContainerScreen || !screen.title.string.endsWith("Loadouts")) return
 
             val item = screen.menu.container.getItem(21)
@@ -295,11 +291,7 @@ class PetDisplay : Hud("${Constants.MOD_ID}_pet_display.json", "Pet Display", Ca
             if (HypixelPackets.currentIsland != SkyblockIslands.THE_RIFT && HypixelPackets.currentIsland != SkyblockIslands.CRITTER_SAFARI) return
 
             val screen =
-                //? if >= 26.2 {
                 mc.gui.screen()
-            //?} else {
-            //mc.screen
-            //?}
             if (screen !is ContainerScreen || screen.title.string != "SkyBlock Menu") return
 
             val item = screen.menu.container.getItem(
@@ -615,12 +607,17 @@ class PetDisplay : Hud("${Constants.MOD_ID}_pet_display.json", "Pet Display", Ca
 
     private fun segments(component: Component): List<Segment> {
         val out = mutableListOf<Segment>()
-        component.visit({ style, text ->
-            if (text.isNotEmpty()) {
-                out += Segment(text, style.color?.value?.let { 0xFF000000.toInt() or it })
-            }
-            Optional.empty()
-        }, Style.EMPTY)
+        //? if >= 26.4
+        //component.visitUnbounded(
+        //? else
+        component.visit(
+            { style, text ->
+                if (text.isNotEmpty()) {
+                    out += Segment(text, style.color?.value?.let { 0xFF000000.toInt() or it })
+                }
+                Optional.empty()
+            }, Style.EMPTY
+        )
         return out
     }
 
@@ -788,18 +785,27 @@ class PetDisplay : Hud("${Constants.MOD_ID}_pet_display.json", "Pet Display", Ca
 
         key(showBackground, bgColor, bgChroma, bgChromaSpeed, bgRadius) {
             val margin = backgroundMargin * scale
-            PolyBox(modifier = hudBackground().padding(PolyInsets(padLeft + margin, padTop + margin, padRight + margin, padBottom + margin))) {
-                PolyRow(gap = if (icon != null && lines.isNotEmpty()) data.iconPadding * scale else 0f) {
+            NodeBox(
+                modifier = hudBackground().padding(
+                    PolyInsets(
+                        padLeft + margin,
+                        padTop + margin,
+                        padRight + margin,
+                        padBottom + margin
+                    )
+                )
+            ) {
+                NodeRow(gap = if (icon != null && lines.isNotEmpty()) data.iconPadding * scale else 0f) {
                     if (icon != null) {
-                        PolyBox(modifier = PolyModifier.size(iconPx + itemIconExtra, totalHeight)) {
-                            PolyBox(modifier = PolyModifier.absoluteAt(0f, iconY)) {
+                        NodeBox(modifier = NodeModifier.size(iconPx + itemIconExtra, totalHeight)) {
+                            NodeBox(modifier = NodeModifier.absoluteAt(0f, iconY)) {
                                 NodeMcItemIcon(icon, iconPx, decorations = false)
                             }
 
                             data.itemIcon?.let { itemIcon ->
                                 val itemIconX = iconPx - itemIconPx / 2f + itemIconPad
                                 val itemIconY = iconY + iconPx - itemIconPx / 2f + itemIconPad
-                                PolyBox(modifier = PolyModifier.absoluteAt(itemIconX, itemIconY)) {
+                                NodeBox(modifier = NodeModifier.absoluteAt(itemIconX, itemIconY)) {
                                     NodeMcItemIcon(itemIcon, itemIconPx, decorations = false)
                                 }
                             }
@@ -807,9 +813,9 @@ class PetDisplay : Hud("${Constants.MOD_ID}_pet_display.json", "Pet Display", Ca
                     }
 
                     if (lines.isNotEmpty()) {
-                        PolyBox(modifier = PolyModifier.size(textWidth, totalHeight)) {
-                            PolyBox(modifier = PolyModifier.absoluteAt(0f, textY)) {
-                                PolyColumn(gap = linesGap) {
+                        NodeBox(modifier = NodeModifier.size(textWidth, totalHeight)) {
+                            NodeBox(modifier = NodeModifier.absoluteAt(0f, textY)) {
+                                NodeColumn(gap = linesGap) {
                                     for (line in lines) TextLine(line, color, shadow, scale)
                                 }
                             }
@@ -825,7 +831,7 @@ class PetDisplay : Hud("${Constants.MOD_ID}_pet_display.json", "Pet Display", Ca
 
     @Composable
     private fun TextLine(line: List<Segment>, color: PolyColor, shadow: Boolean, scale: Float) {
-        PolyRow(gap = 0f) {
+        NodeRow(gap = 0f) {
             for ((text, color1) in line) {
                 val segmentColor = color1?.let(::PolyColor) ?: color
                 ShadowedText(text, segmentColor, shadow, scale)
@@ -836,7 +842,7 @@ class PetDisplay : Hud("${Constants.MOD_ID}_pet_display.json", "Pet Display", Ca
     @Composable
     private fun ShadowedText(text: String, color: PolyColor, shadow: Boolean, scale: Float) {
         if (!shadow) {
-            PolyMcText(text, color = color, shadow = false, scale = scale)
+            NodeMcText(text, color = color, shadow = false, scale = scale)
             return
         }
 
@@ -844,23 +850,23 @@ class PetDisplay : Hud("${Constants.MOD_ID}_pet_display.json", "Pet Display", Ca
         val width = McFontQueue.measureTextWidth(text, scale)
         val height = McFontQueue.measureTextHeight(scale)
 
-        PolyBox(modifier = PolyModifier.size(width, height)) {
-            PolyMcText(
+        NodeBox(modifier = NodeModifier.size(width, height)) {
+            NodeMcText(
                 text,
                 color = PolyColor(shadowColor, shadowChroma, shadowChromaSpeed),
                 shadow = false,
                 scale = scale,
-                modifier = PolyModifier.absoluteAt(
+                modifier = NodeModifier.absoluteAt(
                     shadowOffsetX * offset * scale,
                     shadowOffsetY * offset * scale
                 )
             )
-            PolyMcText(
+            NodeMcText(
                 text,
                 color = color,
                 shadow = false,
                 scale = scale,
-                modifier = PolyModifier.absoluteAt(0f, 0f)
+                modifier = NodeModifier.absoluteAt(0f, 0f)
             )
         }
     }

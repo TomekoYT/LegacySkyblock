@@ -2,7 +2,7 @@ package tomeko.legacyskyblock.misc
 
 import com.mojang.blaze3d.platform.InputConstants
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
-import net.fabricmc.fabric.mixin.client.keymapping.KeyMappingAccessor
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
 import tomeko.legacyskyblock.config.LegacySkyblockConfig
@@ -19,7 +19,7 @@ object PreventDroppingSkyblockMenu {
     }
 
     private fun clickHotbar(mc: Minecraft, index: Int) {
-        val boundKey = (mc.options.keyHotbarSlots[index] as KeyMappingAccessor).fabric_getBoundKey()
+        val boundKey = KeyMappingHelper.getBoundKeyOf(mc.options.keyHotbarSlots[index])
         if (boundKey != InputConstants.UNKNOWN) {
             KeyMapping.click(boundKey)
         }
@@ -33,10 +33,7 @@ object PreventDroppingSkyblockMenu {
 
     private fun onTick(mc: Minecraft) {
         val screen =
-            //? if >= 26.2
             mc.gui.screen()
-        //? else
-        //mc.screen
 
         val player = mc.player
         if (player == null) {
@@ -68,7 +65,7 @@ object PreventDroppingSkyblockMenu {
             || player.inventory.selectedSlot != 8
         ) return
 
-        val boundKey = (mc.options.keyHotbarSlots[0] as KeyMappingAccessor).fabric_getBoundKey()
+        val boundKey = KeyMappingHelper.getBoundKeyOf(mc.options.keyHotbarSlots[0])
         if (boundKey != InputConstants.UNKNOWN) {
             KeyMapping.click(boundKey)
             pendingReturn = true

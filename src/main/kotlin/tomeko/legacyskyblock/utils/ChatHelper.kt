@@ -18,11 +18,7 @@ object ChatHelper {
             )
         ).append(message)
 
-        //? if >= 26.2 {
         Minecraft.getInstance().gui.hud.chat.addClientSystemMessage(component)
-        //?} else {
-        //Minecraft.getInstance().gui.chat.addClientSystemMessage(component)
-        //?}
     }
 
     fun gradientText(text: String, startColor: Int, endColor: Int): MutableComponent {
