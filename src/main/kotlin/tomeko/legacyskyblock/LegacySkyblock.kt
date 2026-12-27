@@ -13,6 +13,8 @@ import tomeko.legacyskyblock.waypoints.*
 
 class LegacySkyblock : ClientModInitializer {
     override fun onInitializeClient() {
+        Debug.forceLog("Initializing...")
+
         LegacySkyblockCommand.register()
 
         LegacySkyblockConfig.register()
@@ -30,6 +32,6 @@ class LegacySkyblock : ClientModInitializer {
 
         BeeheemothWaypoint.register()
 
-        Debug.forceLog("${Constants.MOD_VERSION} Initialized!")
+        Debug.forceLog("Initialized!")
     }
 }

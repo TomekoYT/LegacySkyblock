@@ -3,19 +3,16 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
 
-        maven("https://maven.fabricmc.net")
-        maven("https://jitpack.io/")
-        maven("https://maven.architectury.dev")
-        maven("https://maven.kikugie.dev/snapshots")
         maven("https://maven.kikugie.dev/releases")
+        maven("https://maven.kikugie.dev/snapshots")
 
-        maven("https://maven.deftu.dev/releases")
-        maven("https://maven.deftu.dev/snapshots")
+        maven("https://maven.fabricmc.net")
     }
 }
 
 plugins {
     id("dev.kikugie.stonecutter") version providers.gradleProperty("stonecutter_version")
+    id("dev.kikugie.loom-back-compat") version providers.gradleProperty("stonecutter_loom_version")
 }
 
 stonecutter {

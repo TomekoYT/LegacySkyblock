@@ -17,14 +17,16 @@ val modMenuVersion = project.property("mod_menu_version") as String
 val hypixelModApiVersion = project.property("hypixel_mod_api_version") as String
 
 plugins {
-    id("org.jetbrains.kotlin.jvm") version "2.4.21"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21"
-    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT"
-    id("dev.deftu.gradle.bloom") version "0.2.0"
+    id("org.jetbrains.kotlin.jvm") version "2.5.0"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
+    id("dev.kikugie.loom-back-compat")
+    id("net.fabricmc.fabric-loom") version "1.20-SNAPSHOT" apply false
 }
 
+val archiveName = "$modArchivesName-$modVersion-$minecraftVersion+_fabric"
+
 base {
-    archivesName.set("$modArchivesName-$modVersion-$minecraftVersion+_fabric")
+    archivesName.set(archiveName)
 }
 
 repositories {
@@ -33,9 +35,10 @@ repositories {
 
     maven("https://api.modrinth.com/maven")
     maven("https://repo.papermc.io/repository/maven-public/")
-    maven("https://redirector.kotlinlang.org/maven/compose-dev")
+
     maven("https://repo.polyfrost.org/releases")
     maven("https://repo.polyfrost.org/snapshots")
+
     maven("https://maven.terraformersmc.com/")
     maven("https://repo.hypixel.net/repository/Hypixel/")
 }
@@ -52,14 +55,6 @@ dependencies {
     implementation("org.polyfrost.oneconfig:$minecraftVersion-fabric:$oneconfigVersion")
     implementation("com.terraformersmc:modmenu:$modMenuVersion")
     implementation("net.hypixel:mod-api:$hypixelModApiVersion")
-}
-
-bloom {
-    replacement("@MOD_NAME@", modName)
-    replacement("@MOD_ID@", modId)
-    replacement("@MOD_VERSION@", modVersion)
-    replacement("@MOD_ARCHIVES_NAME@", modArchivesName)
-    replacement("@MOD_VERSION@", modVersion)
 }
 
 tasks.processResources {
@@ -112,6 +107,6 @@ tasks.jar {
     inputs.property("archivesName", base.archivesName)
 
     from("LICENSE") {
-        rename { "${it}_${base.archivesName.get()}" }
+        rename("LICENSE", "LICENSE_$archiveName")
     }
 }
