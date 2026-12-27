@@ -2,7 +2,6 @@ package tomeko.legacyskyblock.config
 
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
-import tomeko.legacyskyblock.dungeons.RefillItems
 import tomeko.legacyskyblock.tooltip.NBTTypes
 import tomeko.legacyskyblock.utils.Constants
 import tomeko.legacyskyblock.utils.Debug
@@ -33,7 +32,7 @@ object LegacySkyblockConfig : Config(
 
 
         preload()
-        for ((condition, dependencies) in DEPENDENCIES) {
+        for ([condition, dependencies] in DEPENDENCIES) {
             for (dependency in dependencies) {
                 addDependency(dependency, condition)
             }
@@ -192,6 +191,7 @@ object LegacySkyblockConfig : Config(
         checkable = true,
         options = [
             "Ability Scroll",
+            "Accessory Disabled",
             "Additional Coins",
             "Anvil UI Block Drop",
             "Art of War Count",
@@ -229,6 +229,7 @@ object LegacySkyblockConfig : Config(
             "Dungeon Item",
             "Dungeon Item Level",
             "Dungeon Paper ID",
+            "Dungeon Potion",
             "Edition",
             "Effects",
             "Enchantments",
@@ -239,6 +240,8 @@ object LegacySkyblockConfig : Config(
             "Extended",
             "Faction Rabbit ID",
             "Farming for Dummies Count",
+            "Free Will",
+            "Fuel Item",
             "Fuel Tank",
             "Fungi Cutter Mode",
             "Gemstones",
@@ -287,6 +290,7 @@ object LegacySkyblockConfig : Config(
             "Polarvoid",
             "Potion",
             "Potion Level",
+            "Potion Name",
             "Potion Type",
             "Power Ability Scroll",
             "Raffle Win",
@@ -306,6 +310,7 @@ object LegacySkyblockConfig : Config(
             "Soul Durability",
             "Soulbound",
             "Spawned For",
+            "Splash",
             "Spray",
             "Spray Item",
             "Stacking Enchantment",
@@ -319,6 +324,7 @@ object LegacySkyblockConfig : Config(
             "Traps Defused",
             "Tune",
             "Tuned Transmission",
+            "Upgrade Item",
             "Upgrade Level",
             "Upgrade Module",
             "Upgraded Rarity",

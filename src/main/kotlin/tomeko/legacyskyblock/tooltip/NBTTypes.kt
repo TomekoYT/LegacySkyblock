@@ -5,6 +5,7 @@ enum class NBTTypes(
     val nbtName: String
 ) {
     ABILITY_SCROLL("ability_scroll", "Ability Scroll"),
+    ACCESSORY_DISABLED("accessory_disabled", "Accessory Disabled"),
     ADDITIONAL_COINS("additional_coins", "Additional Coins"),
     ANVIL_UI_BLOCK_DROP("AnvilUIBlockDrop", "Anvil UI Block Drop"),
     ART_OF_WAR_COUNT("art_of_war_count", "Art of War Count"),
@@ -42,6 +43,7 @@ enum class NBTTypes(
     DUNGEON_ITEM("dungeon_item", "Dungeon Item"),
     DUNGEON_ITEM_LEVEL("dungeon_item_level", "Dungeon Item Level"),
     DUNGEON_PAPER_ID("dungeon_paper_id", "Dungeon Paper ID"),
+    DUNGEON_POTION("dungeon_potion", "Dungeon Potion"),
     EDITION("edition", "Edition"),
     EFFECTS("effects", "Effects"),
     ENCHANTMENTS("enchantments", "Enchantments"),
@@ -52,6 +54,8 @@ enum class NBTTypes(
     EXTENDED("extended", "Extended"),
     FACTION_RABBIT_ID("faction_rabbit_id", "Faction Rabbit ID"),
     FARMING_FOR_DUMMIES_COUNT("farming_for_dummies_count", "Farming for Dummies Count"),
+    FREE_WILL("free_will", "Free Will"),
+    FUEL_ITEM("fuel_item", "Fuel Item"),
     FUEL_TANK("fuel_tank", "Fuel Tank"),
     FUNGI_CUTTER_MODE("fungi_cutter_mode", "Fungi Cutter Mode"),
     GEMSTONES("gems", "Gemstones"),
@@ -100,6 +104,7 @@ enum class NBTTypes(
     POLARVOID("polarvoid", "Polarvoid"),
     POTION("potion", "Potion"),
     POTION_LEVEL("potion_level", "Potion Level"),
+    POTION_NAME("potion_name", "Potion Name"),
     POTION_TYPE("potion_type", "Potion Type"),
     POWER_ABILITY_SCROLL("power_ability_scroll", "Power Ability Scroll"),
     RAFFLE_WIN("raffle_win", "Raffle Win"),
@@ -119,6 +124,7 @@ enum class NBTTypes(
     SOUL_DURABILITY("soul_durability", "Soul Durability"),
     SOULBOUND("soulbound", "Soulbound"),
     SPAWNED_FOR("spawnedFor", "Spawned For"),
+    SPLASH("splash", "Splash"),
     SPRAY("spray", "Spray"),
     SPRAY_ITEM("spray_item", "Spray Item"),
     STACKING_ENCHANTMENT(
@@ -135,6 +141,7 @@ enum class NBTTypes(
     TRAPS_DEFUSED("trapsDefused", "Traps Defused"),
     TUNE("tune", "Tune"),
     TUNED_TRANSMISSION("tuned_transmission", "Tuned Transmission"),
+    UPGRADE_ITEM("upgrade_item", "Upgrade Item"),
     UPGRADE_LEVEL("upgrade_level", "Upgrade Level"),
     UPGRADE_MODULE("upgrade_module", "Upgrade Module"),
     UPGRADED_RARITY("upgradedRarity", "Upgraded Rarity"),
