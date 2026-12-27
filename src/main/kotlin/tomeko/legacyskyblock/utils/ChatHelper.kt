@@ -6,7 +6,6 @@ import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.chat.Style
 
 object ChatHelper {
-    @JvmStatic
     fun addChatMessage(message: Component) {
         if (Minecraft.getInstance().player == null) return
 

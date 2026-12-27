@@ -358,7 +358,7 @@ object LegacySkyblockConfig : Config(
             "Moonglade Marsh",
             "Torrhus Canyon",
             "Critter Safari",
-            "Gold Mine",
+            "Golemforge",
             "Deep Caverns",
             "Dwarven Mines",
             "Crystal Hollows",

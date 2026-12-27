@@ -13,7 +13,7 @@ enum class SkyblockIslands(
     MOONGLADE_MARSH("foraging_2", "Moonglade Marsh"),
     TORRHUS_CANYON("foraging_3", "Torrhus Canyon"),
     CRITTER_SAFARI("safari", "Critter Safari"),
-    GOLD_MINE("mining_1", "Gold Mine"),
+    GOLEMFORGE("mining_1", "Golemforge"),
     DEEP_CAVERNS("mining_2", "Deep Caverns"),
     DWARVEN_MINES("mining_3", "Dwarven Mines"),
     CRYSTAL_HOLLOWS("crystal_hollows", "Crystal Hollows"),

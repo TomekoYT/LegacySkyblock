@@ -53,7 +53,7 @@ public abstract class PreventClosingHoppityCallMixin {
         }
 
         legacyskyblock$preventedClosingHoppity = true;
-        ChatHelper.addChatMessage(Component.literal("Detected new rabbit! Press ESC again to close.").withStyle(style -> style.withColor(ChatFormatting.RED)));
+        ChatHelper.INSTANCE.addChatMessage(Component.literal("Detected new rabbit! Press ESC again to close.").withStyle(style -> style.withColor(ChatFormatting.RED)));
         cir.setReturnValue(true);
     }
 }
