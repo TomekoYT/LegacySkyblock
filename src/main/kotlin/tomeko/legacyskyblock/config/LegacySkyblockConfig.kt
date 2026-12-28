@@ -2,7 +2,6 @@ package tomeko.legacyskyblock.config
 
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
-import tomeko.legacyskyblock.tooltip.NBTTypes
 import tomeko.legacyskyblock.utils.Constants
 import tomeko.legacyskyblock.utils.Debug
 import tomeko.legacyskyblock.location.SkyblockIslands
@@ -20,11 +19,6 @@ object LegacySkyblockConfig : Config(
     )
 
     fun register() {
-        if (!LegacySkyblockConfig::class.java.getDeclaredField("NBTDataEnabledTypes")
-                .getAnnotation(MultiSelectDropdown::class.java).options
-                .contentEquals(NBTTypes.entries.map { it.nbtName }.toTypedArray())
-        ) Debug.forceError("NBTDataEnabledTypes missing options")
-
         if (!LegacySkyblockConfig::class.java.getDeclaredField("hideDamageSplashEnabledIslands")
                 .getAnnotation(MultiSelectDropdown::class.java).options
                 .contentEquals(SkyblockIslands.entries.map { it.islandName }.toTypedArray())
@@ -69,9 +63,6 @@ object LegacySkyblockConfig : Config(
                 ) { false }
             }
         }
-
-        if (NBTDataEnabledTypes.size != NBTTypes.entries.size)
-            NBTDataEnabledTypes = BooleanArray(NBTTypes.entries.size) { it == NBTTypes.entries.size - 1 }
 
         if (hideDamageSplashEnabledIslands.size != SkyblockIslands.entries.size)
             hideDamageSplashEnabledIslands = BooleanArray(SkyblockIslands.entries.size) { false }
@@ -185,166 +176,13 @@ object LegacySkyblockConfig : Config(
 
     private const val SUBCATEGORY_NBT_DATA = "NBT Data"
 
-    @MultiSelectDropdown(
-        title = "Show Item NBT Data",
-        description = "Show NBT data in item lore while in Skyblock",
-        checkable = true,
-        options = [
-            "Ability Scroll",
-            "Accessory Disabled",
-            "Additional Coins",
-            "Anvil UI Block Drop",
-            "Art of War Count",
-            "Attribute Menu Value",
-            "Attributes",
-            "Auction",
-            "Base Stat Boost Percentage",
-            "Basket of Seeds Data",
-            "Bid",
-            "Bingo Event",
-            "Blaze Consumer",
-            "Blood God Kills",
-            "Bookworm Books",
-            "Boss ID",
-            "Boss Tier",
-            "Booster Tiers",
-            "Boosters",
-            "Builder's Ruler Data",
-            "Builder's Wand Data",
-            "Cake Owner",
-            "Captured Date",
-            "Captured Player",
-            "Century Year",
-            "Century Year Obtained",
-            "Color",
-            "Color Index",
-            "Date",
-            "Dead Cats Found",
-            "Divan Powder Coating",
-            "Donated Museum",
-            "Drill Fuel",
-            "Drill Part Engine",
-            "Drill Part Fuel Tank",
-            "Drill Part Upgrade Module",
-            "Dungeon Item",
-            "Dungeon Item Level",
-            "Dungeon Paper ID",
-            "Dungeon Potion",
-            "Edition",
-            "Effects",
-            "Enchantments",
-            "Enhanced",
-            "Engine",
-            "Ethermerge",
-            "Event",
-            "Extended",
-            "Faction Rabbit ID",
-            "Farming for Dummies Count",
-            "Free Will",
-            "Fuel Item",
-            "Fuel Tank",
-            "Fungi Cutter Mode",
-            "Gemstones",
-            "Ghast Blaster",
-            "Giftbag Claim",
-            "Gilded Gifted Coins",
-            "Historic Dungeon Score",
-            "Honey Pot Uses",
-            "Hook",
-            "Hot Potato Count",
-            "ID",
-            "Initiator Player",
-            "Item Tier",
-            "Kuudra Cavity Rarity",
-            "Lava Creatures Killed",
-            "Leaderboard Player",
-            "Leaderboard Position",
-            "Leaderboard Score",
-            "Levelable Experience",
-            "Levelable Level",
-            "Levelable Overclocks",
-            "Levels Found",
-            "Line",
-            "LM Evo",
-            "Logs Cut",
-            "Mana Disintegrator Count",
-            "Mined Crops",
-            "Mithril Infusion",
-            "Modifier",
-            "Names Found",
-            "Necromancer Souls",
-            "Nether Wart Pouch Data",
-            "New Year Cake Bag Data",
-            "New Year's Cake",
-            "Origin Tag",
-            "Party Hat Color",
-            "Party Hat Emoji",
-            "Party Hat Year",
-            "Personal Compact Number",
-            "Personal Deletor Active",
-            "Personal Deletor Number",
-            "Pet Info",
-            "Pickonimbus Durability",
-            "Player",
-            "Playtime",
-            "Polarvoid",
-            "Potion",
-            "Potion Level",
-            "Potion Name",
-            "Potion Type",
-            "Power Ability Scroll",
-            "Raffle Win",
-            "Raffle Year",
-            "Rarity Upgrades",
-            "Recipient ID",
-            "Recipient Name",
-            "Recipient Team",
-            "Resources Generated",
-            "Rift Transferred",
-            "Runes",
-            "Runic Kills",
-            "Seconds Held",
-            "Shown to Coral",
-            "Sinker",
-            "Skill Requirement",
-            "Soul Durability",
-            "Soulbound",
-            "Spawned For",
-            "Splash",
-            "Spray",
-            "Spray Item",
-            "Stacking Enchantment",
-            "Stats Book",
-            "Talisman Enrichment",
-            "TD Attune Mode",
-            "Tickets",
-            "Timestamp",
-            "Toolkit Type",
-            "Total Generations",
-            "Traps Defused",
-            "Tune",
-            "Tuned Transmission",
-            "Upgrade Item",
-            "Upgrade Level",
-            "Upgrade Module",
-            "Upgraded Rarity",
-            "UUID",
-            "Vacuumed Mosquito",
-            "Vacuumed Silverfish",
-            "Vacuumed Spider",
-            "Water Level",
-            "Wet Book Count",
-            "Winning Bid",
-            "Winning Team",
-            "Wood Singularity Count",
-            "Year",
-            "Year Obtained",
-            "Other"
-        ],
+    @Switch(
+        title = "Herring the Fish NBT Data",
+        description = "Show Herring the Fish not_a_hint NBT Data in Skyblock",
         category = CATEGORY_TOOLTIP,
         subcategory = SUBCATEGORY_NBT_DATA
     )
-    var NBTDataEnabledTypes: BooleanArray = BooleanArray(NBTTypes.entries.size) { it == NBTTypes.entries.size - 1 }
+    var showHerringTheFishNBTData = true
 
 
     private const val CATEGORY_MISC: String = "Misc"

@@ -27,19 +27,17 @@ object ShowNBTData {
         type: TooltipFlag,
         lines: MutableList<Component>
     ) {
-        if (!HypixelPackets.inSkyblock
-            || !stack.has(DataComponents.CUSTOM_DATA)
-        ) return
+        if (!LegacySkyblockConfig.showHerringTheFishNBTData || !HypixelPackets.inSkyblock || !stack.has(DataComponents.CUSTOM_DATA)) return
 
         val nbt = stack.get(DataComponents.CUSTOM_DATA)?.copyTag() ?: return
 
-        for (key in nbt.keySet()) {
-            if (!LegacySkyblockConfig.NBTDataEnabledTypes[NBTTypes.fromId(key).ordinal]) continue
+        val key = "not_a_hint"
 
-            val value = nbt.get(key) ?: continue
+        if (!nbt.keySet().contains(key)) return
 
-            addFormattedNBT(lines, key, value)
-        }
+        val value = nbt.get(key) ?: return
+
+        addFormattedNBT(lines, key, value)
     }
 
     private fun addFormattedNBT(
@@ -137,7 +135,7 @@ object ShowNBTData {
                         .withStyle(ChatFormatting.DARK_GRAY)
                 )
 
-                for ((childKey, childValue) in element.asJsonObject.entrySet()) {
+                for ([childKey, childValue] in element.asJsonObject.entrySet()) {
                     addFormattedJson(lines, childKey, childValue, indent + 1)
                 }
 

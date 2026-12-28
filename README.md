@@ -50,10 +50,9 @@ Modern Hypixel Skyblock mod aimed to port features from 1.8.9 mods
 - Show Missing Enchantments
 - Show Non-maxed Enchantments
 
-#### NBT Data
+#### Herring the Fish NBT Data
 
-- Show item nbt data in tooltip
-- Toggle each data type separately
+- Show Herring the Fish not_a_hint NBT Data
 
 ### Misc
 
